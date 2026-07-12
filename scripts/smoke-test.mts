@@ -46,10 +46,16 @@ async function exists(p: string): Promise<boolean> {
 abstract class RecordingStub implements ImageClient {
   public readonly inputs: string[] = [];
   public readonly prompts: string[] = [];
+  public readonly refCounts: number[] = [];
   async generate(request: ImageRequest): Promise<ImageResult> {
     this.inputs.push(request.sourceImagePath);
     this.prompts.push(request.prompt);
+    this.refCounts.push(request.additionalImages?.length ?? 0);
     return this.handle(request);
+  }
+  refCountForInputEndingWith(suffix: string): number {
+    const i = this.inputs.findIndex((p) => p.endsWith(suffix));
+    return i >= 0 ? (this.refCounts[i] ?? 0) : 0;
   }
   promptForInputEndingWith(suffix: string): string | undefined {
     const i = this.inputs.findIndex((p) => p.endsWith(suffix));
@@ -106,6 +112,7 @@ interface ScaffoldOpts {
   concurrency?: number;
   canary?: boolean;
   maxConsecutiveFailures?: number;
+  noFrontBackground?: boolean;
 }
 
 /** Creates a fresh temp project with the default (new) view pipeline. */
@@ -143,7 +150,7 @@ async function scaffold(
       generation: {
         images: [
           view('flat', 'variation', null, ['clothing', 'footwear'], 'a soft grey studio'),
-          view('front', 'wear', 'flat', ['clothing'], 'a bright living room'),
+          view('front', 'wear', 'flat', ['clothing'], opts.noFrontBackground ? undefined : 'a bright living room'),
           view('left', 'reangle', 'front', ['clothing']),
           view('right', 'reangle', 'front', ['clothing']),
           view('side', 'reangle', 'flat', ['footwear']),
@@ -294,6 +301,16 @@ async function main(): Promise<void> {
       rejected = true;
     }
     check('T7 duplicate id within a class is rejected', rejected);
+  }
+
+  // === T8: a model shot with no configured background matches the original scene ===
+  {
+    const { config, products } = await scaffold({ canary: false, footwear: 0, noFrontBackground: true });
+    const stub = new AlwaysSucceedStub();
+    await runOnce(config, products, stub);
+    const frontKey = path.join('dress001', 'flat.png');
+    check('T8 no-background model shot uses scene reference', (stub.promptForInputEndingWith(frontKey) ?? '').includes('SECOND reference image'));
+    check('T8 original photo passed as an extra reference image', stub.refCountForInputEndingWith(frontKey) === 1);
   }
 
   console.log(failures === 0 ? '\nALL SMOKE TESTS PASSED' : `\n${failures} SMOKE TEST(S) FAILED`);

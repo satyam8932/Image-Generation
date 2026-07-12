@@ -14,11 +14,11 @@
         "mode": "variation",
         "basedOn": null,
         "appliesTo": ["clothing"],
-        "promptInstruction": "The garment laid completely flat and photographed straight-on from the front, centered and filling most of the frame. It must look naturally flat, not puffed or filled out.",
+        "promptInstruction": "The garment laid completely flat and photographed straight-on from the front, fully visible and centered with clear margin on all sides (nothing cropped). It must look naturally flat, not puffed or filled out.",
         "background": [
-          "a clean seamless studio background in soft white",
-          "a seamless studio background in light warm beige",
-          "a smooth studio background in soft neutral grey"
+          "a smooth studio backdrop in warm greige with a soft gradient, giving gentle contrast against the garment",
+          "a clean studio in soft cool grey with a subtle vignette for contrast",
+          "a muted dusty-blue studio backdrop with soft gradient and gentle contrast"
         ],
         "enabled": true
       },
@@ -28,10 +28,11 @@
         "mode": "variation",
         "basedOn": null,
         "appliesTo": ["footwear"],
-        "promptInstruction": "A single premium hero shot of the footwear tilted at a dynamic three-quarter angle, resting against a minimalist matte block or pedestal, filling most of the frame, ensure the product is in center of the image and no cuts.",
+        "promptInstruction": "A premium hero shot of the footwear tilted at a dynamic three-quarter angle, filling most of the frame, product centered with no cropping. If the photo shows a PAIR of shoes, show BOTH shoes.",
         "background": [
-          "a dramatic slight-dark studio with a single soft spotlight on the product, deep shadows and a grey-to-black gradient, with a subtle floor reflection",
-          "a moody charcoal studio, low-key lighting, the product spotlit against darkness with a soft floor reflection"
+          "a clean seamless studio background in soft white",
+          "a seamless studio background in light warm beige",
+          "a dramatic dark studio with a single soft spotlight on the product, deep shadows and a grey-to-black gradient, with a subtle floor reflection"
         ],
         "enabled": true
       },
@@ -41,12 +42,7 @@
         "mode": "wear",
         "basedOn": "flat",
         "appliesTo": ["clothing"],
-        "promptInstruction": "Front view: the model stands upright facing the camera with arms relaxed at the sides, framed so the whole garment is clearly visible.",
-        "background": [
-          "a clean plain studio backdrop in soft white or light beige",
-          "a bright, tasteful modern living-room interior, softly out of focus",
-          "a stylish sunlit city street, softly out of focus"
-        ],
+        "promptInstruction": "Front view: the model stands upright facing the camera, arms relaxed at the sides, shown full-length from head to feet, close to the camera and filling the frame, head and feet fully visible with only a small margin (never cropped).",
         "enabled": true
       },
       {
@@ -55,7 +51,7 @@
         "mode": "reangle",
         "basedOn": "front",
         "appliesTo": ["clothing"],
-        "promptInstruction": "The same model turned to a left three-quarter angle (about 45 degrees), so their left side faces the camera.",
+        "promptInstruction": "Rotate the model about 45 degrees to THEIR right so the camera sees their LEFT side (a left three-quarter view): the model's left shoulder is nearer the camera, the left side of the body and face are shown. Clearly rotated, not front-on.",
         "enabled": true
       },
       {
@@ -64,7 +60,16 @@
         "mode": "reangle",
         "basedOn": "front",
         "appliesTo": ["clothing"],
-        "promptInstruction": "The same model turned to a right three-quarter angle (about 45 degrees), so their right side faces the camera.",
+        "promptInstruction": "Rotate the model about 45 degrees to THEIR left — the OPPOSITE direction from the left-angle shot — so the camera sees their RIGHT side (a right three-quarter view): the model's right shoulder is nearer the camera, the right side of the body and face are shown. This must be the mirror opposite of the left angle, clearly rotated.",
+        "enabled": true
+      },
+      {
+        "id": "back",
+        "label": "Back (on model)",
+        "mode": "reangle",
+        "basedOn": "front",
+        "appliesTo": ["clothing"],
+        "promptInstruction": "The same model turned fully around with their back to the camera, standing upright, showing the back of the garment. Same model, same outfit, filling the frame with only a small margin.",
         "enabled": true
       },
       {
@@ -100,8 +105,8 @@
   },
   "models": {
     "defaultGender": "female",
-    "female": "a female fashion model in her mid-20s, medium slim build, shoulder-length dark brown hair, natural light-medium skin tone, calm neutral expression",
-    "male": "a male fashion model in his mid-20s, athletic build, short dark brown hair, natural light-medium skin tone, calm neutral expression"
+    "female": "a confident 30-year-old white female fashion model, slim build, shoulder-length hair, natural relaxed expression",
+    "male": "a confident 30-year-old white male fashion model, athletic build, short hair, natural relaxed expression"
   },
   "footwearCategories": ["shoe", "sneaker", "sandal"],
   "timeoutMs": 300000,

@@ -104,9 +104,9 @@ false`. The number of enabled shots for a class = images per product of that cla
 > chain can't loop. If you break one, it tells you exactly what to fix.
 
 > 💡 **Same id, once per class.** The default config has two views with id `flat` —
-> one for `["clothing"]` (plain flat shot) and one for `["footwear"]` (a dramatic,
-> spotlit, tilted hero shot). That's allowed because a product is only ever one
-> class. Tune each independently — e.g. give the footwear `flat` darker backgrounds.
+> one for `["clothing"]` (plain flat shot) and one for `["footwear"]` (a tilted hero
+> shot whose background varies between soft white, warm beige and a dark spotlight).
+> That's allowed because a product is only ever one class. Tune each independently.
 
 > 🎯 **The variation keeps your product's TYPE.** It changes only colour and pattern,
 > not the kind of item (trousers won't become a skirt). It reads the shape straight

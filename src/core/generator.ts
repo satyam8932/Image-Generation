@@ -267,6 +267,15 @@ export class Generator {
         readFile(inputPath),
         this.prompts.load(plan.product.category),
       ]);
+      // Background precedence: CSV override, then the view's configured list.
+      // If an on-model shot still has none, match the ORIGINAL photo's environment
+      // by passing it as a second reference image.
+      const background = resolveBackground(plan.product, view);
+      const useSceneReference = view.mode === 'wear' && background === '';
+      const additionalImages = useSceneReference
+        ? [{ bytes: await readFile(plan.sourceImagePath), path: plan.sourceImagePath }]
+        : undefined;
+
       const prompt = buildPrompt({
         product: plan.product,
         view,
@@ -275,7 +284,7 @@ export class Generator {
         gender: plan.gender,
         modelDescription: plan.modelDescription,
         isModelShot,
-        background: resolveBackground(plan.product, view),
+        background,
       });
 
       this.progress.markRunning(filename, view.id);
@@ -287,6 +296,7 @@ export class Generator {
         prompt,
         sourceImagePath: inputPath,
         sourceImageBytes: inputBytes,
+        ...(additionalImages ? { additionalImages } : {}),
         size: this.config.size,
         quality: this.config.quality,
         inputFidelity: view.inputFidelity,

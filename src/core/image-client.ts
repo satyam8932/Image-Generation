@@ -54,6 +54,8 @@ export interface ImageRequest {
   readonly prompt: string;
   readonly sourceImagePath: string;
   readonly sourceImageBytes: Buffer;
+  /** Extra reference images (e.g. the original photo, for environment matching). */
+  readonly additionalImages?: readonly { readonly bytes: Buffer; readonly path: string }[];
   readonly size: 'auto' | '1024x1024' | '1536x1024' | '1024x1536';
   readonly quality: 'auto' | 'low' | 'medium' | 'high';
   /** 'high' preserves fine product detail (recommended); costs slightly more. */
@@ -102,9 +104,15 @@ export class OpenAIImageClient implements ImageClient {
     let generationStarted = false;
 
     try {
-      const image = await toFile(request.sourceImageBytes, path.basename(request.sourceImagePath), {
+      const primary = await toFile(request.sourceImageBytes, path.basename(request.sourceImagePath), {
         type: mimeTypeFor(request.sourceImagePath),
       });
+      const extras = await Promise.all(
+        (request.additionalImages ?? []).map((ref) =>
+          toFile(ref.bytes, path.basename(ref.path), { type: mimeTypeFor(ref.path) }),
+        ),
+      );
+      const image = extras.length > 0 ? [primary, ...extras] : primary;
 
       // Typed explicitly as the streaming params so overload resolution picks
       // the streaming edit() (which returns an async-iterable Stream).

@@ -44,6 +44,17 @@ export interface BuildPromptParams {
 const QUALITY_RULES = [
   'STYLE: clean, professional product-catalogue photography — soft, even, flattering lighting,',
   'sharp focus and true-to-life colour. No text, no watermarks, no logos on the background, no clutter.',
+  'FRAMING: fill the frame — the subject is close to the camera and takes up most of the image, yet stays FULLY',
+  'inside the frame with only a small, even margin (never cropped or touching the edges). Keep a natural,',
+  'consistent, real-world scale between the subject and the background — do not shrink or enlarge either.',
+].join('\n');
+
+/** Background rule for on-model shots when we want to match the original scene. */
+const MATCH_SCENE_REFERENCE = [
+  'BACKGROUND & SETTING: a SECOND reference image is provided showing the original scene. Place the model in a',
+  'similar real-world environment and background style to that reference (same kind of place — e.g. a clean',
+  'home interior, studio, or street). Use the second image ONLY for the environment and mood; do NOT copy any',
+  'person, face, body or product from it.',
 ].join('\n');
 
 /** Builds the "BACKGROUND & SETTING" line for a shot. */
@@ -132,11 +143,10 @@ function variationMaster(product: Product, isClothing: boolean): string {
 function wearMaster(product: Product, modelDescription: string): string {
   const category = product.category || 'garment';
   return [
-    `The uploaded image shows a finished ${category}. Show this EXACT ${category} being worn by`,
-    `${modelDescription}.`,
-    'Keep the product IDENTICAL to the uploaded image — same colour, design, pattern, graphics, logos, trims',
-    'and proportions. Do not redesign it; only put it on the model with a natural, well-fitted drape.',
-    'Frame the model so the product is fully visible and in sharp focus.',
+    `Put the EXACT ${category} shown in the product image onto a real human model: ${modelDescription}.`,
+    'Keep the garment IDENTICAL — same colour, design, pattern, graphics, logos, trims and proportions.',
+    'Do not redesign it; show it worn with a natural, well-fitted drape and a confident, relaxed pose.',
+    'The whole garment and the model must be fully in frame and in sharp focus.',
   ].join('\n');
 }
 
@@ -180,7 +190,9 @@ export function buildPrompt(params: BuildPromptParams): string {
   } else if (view.mode === 'wear') {
     sections.push(wearMaster(product, modelDescription));
     sections.push(`SHOT FRAMING — ${view.label}:\n${view.promptInstruction}`);
-    sections.push(backgroundLine(background, 'a clean studio, or a tasteful real-world setting that suits the product'));
+    // If the seller named a background, use it; otherwise match the original
+    // photo's environment (passed as a second reference image).
+    sections.push(background ? backgroundLine(background, background) : MATCH_SCENE_REFERENCE);
     sections.push(QUALITY_RULES);
     if (notes) sections.push(`EXTRA NOTES:\n${notes}`);
   } else {
