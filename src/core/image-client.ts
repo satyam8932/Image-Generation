@@ -114,12 +114,12 @@ export class OpenAIImageClient implements ImageClient {
         prompt: request.prompt,
         size: request.size,
         quality: request.quality,
-        input_fidelity: request.inputFidelity,
+        ...(request.model !== 'gpt-image-2' ? { input_fidelity: request.inputFidelity } : {}),
         output_format: request.outputFormat,
         n: 1,
         stream: true,
         partial_images: request.partialImages,
-      };
+      } as ImageEditParamsStreaming;
 
       const stream = await this.client.images.edit(body, {
         timeout: request.timeoutMs,
