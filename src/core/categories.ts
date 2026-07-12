@@ -14,9 +14,20 @@ export const DEFAULT_FOOTWEAR_CATEGORIES = ['shoe', 'sneaker', 'sandal'] as cons
 /** The model gender used for on-model shots. */
 export type ModelGender = 'male' | 'female';
 
+/**
+ * Which part of the body a garment is worn on. Drives how tightly on-model shots
+ * crop: "upper" focuses the torso, "lower" focuses the waist-and-legs.
+ */
+export type GarmentRegion = 'upper' | 'lower';
+
 /** Classifies a product's category as clothing or footwear. */
 export function productClass(category: string, footwear: ReadonlySet<string>): ProductClass {
   return footwear.has(category.trim().toLowerCase()) ? 'footwear' : 'clothing';
+}
+
+/** Decides whether a garment is worn on the lower body (bottoms) or upper body. */
+export function garmentRegion(category: string, lowerBody: ReadonlySet<string>): GarmentRegion {
+  return lowerBody.has(category.trim().toLowerCase()) ? 'lower' : 'upper';
 }
 
 /** Category-based default gender when the CSV does not specify one. */

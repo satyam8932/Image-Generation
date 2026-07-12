@@ -30,6 +30,8 @@ export interface ResolvedConfig {
   readonly models: AppConfig['models'];
   /** Categories treated as footwear (product-only), lowercased. */
   readonly footwear: ReadonlySet<string>;
+  /** Categories worn on the lower body (bottoms), lowercased. */
+  readonly lowerBody: ReadonlySet<string>;
   /** All enabled views, as clean ViewSpec objects. */
   readonly views: readonly ViewSpec[];
   /** Enabled views for each product class, ordered so parents precede children. */
@@ -135,6 +137,7 @@ export async function loadConfig(root: string = process.cwd()): Promise<Resolved
     safety: parsed.safety,
     models: parsed.models,
     footwear: new Set(parsed.footwearCategories.map((c) => c.trim().toLowerCase())),
+    lowerBody: new Set(parsed.lowerBodyCategories.map((c) => c.trim().toLowerCase())),
     views,
     viewsByClass,
     paths: {

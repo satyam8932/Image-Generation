@@ -113,6 +113,7 @@ interface ScaffoldOpts {
   canary?: boolean;
   maxConsecutiveFailures?: number;
   noFrontBackground?: boolean;
+  clothingCategory?: string;
 }
 
 /** Creates a fresh temp project with the default (new) view pipeline. */
@@ -121,6 +122,7 @@ async function scaffold(
 ): Promise<{ config: ResolvedConfig; products: readonly ResolvedProduct[] }> {
   const clothing = opts.clothing ?? 1;
   const footwear = opts.footwear ?? 1;
+  const clothingCategory = opts.clothingCategory ?? 'dress';
   const root = await mkdtemp(path.join(os.tmpdir(), 'studio-smoke-'));
   await mkdir(path.join(root, 'config'));
   await mkdir(path.join(root, 'prompts'));
@@ -166,14 +168,14 @@ async function scaffold(
       paths: { products: 'products', prompts: 'prompts', output: 'output', logs: 'logs', csv: 'products.csv' },
     }),
   );
-  await writeFile(path.join(root, 'prompts', 'dress.md'), '# Dress\nKeep the print. {{primary_color}}.');
+  await writeFile(path.join(root, 'prompts', `${clothingCategory}.md`), '# Garment\nKeep the print. {{primary_color}}.');
   await writeFile(path.join(root, 'prompts', 'shoe.md'), '# Shoe\nKeep the sole.');
 
   const rows = ['filename,category,product_name,gender,primary_color'];
   for (let i = 1; i <= clothing; i++) {
     const name = `dress${String(i).padStart(3, '0')}.jpg`;
     await writeFile(path.join(root, 'products', name), PNG);
-    rows.push(`${name},dress,Dress ${i},Women,Blue`);
+    rows.push(`${name},${clothingCategory},Item ${i},Women,Blue`);
   }
   for (let i = 1; i <= footwear; i++) {
     const name = `shoe${String(i).padStart(3, '0')}.jpg`;
@@ -228,6 +230,7 @@ async function main(): Promise<void> {
     check('T1 flat shot uses its configured background', flatPrompt.includes('a soft grey studio'));
     check('T1 front shot uses its configured background', frontPrompt.includes('a bright living room'));
     check('T1 angle shot inherits the background (no new scene)', anglePrompt.includes('keep the EXACT same background'));
+    check('T1 upper-body garment crops to the torso', frontPrompt.includes('UPPER body'));
 
     // === T2: resume — nothing regenerated ===
     const stub2 = new AlwaysSucceedStub();
@@ -311,6 +314,16 @@ async function main(): Promise<void> {
     const frontKey = path.join('dress001', 'flat.png');
     check('T8 no-background model shot uses scene reference', (stub.promptForInputEndingWith(frontKey) ?? '').includes('SECOND reference image'));
     check('T8 original photo passed as an extra reference image', stub.refCountForInputEndingWith(frontKey) === 1);
+  }
+
+  // === T9: a lower-body garment (trousers) crops the on-model shot to waist-and-legs ===
+  {
+    const { config, products } = await scaffold({ canary: false, footwear: 0, clothingCategory: 'trousers' });
+    const stub = new AlwaysSucceedStub();
+    await runOnce(config, products, stub);
+    const frontPrompt = stub.promptForInputEndingWith(path.join('dress001', 'flat.png')) ?? '';
+    check('T9 lower-body front shot crops to the lower body', frontPrompt.includes('LOWER body'));
+    check('T9 lower-body front shot is not framed on the torso', !frontPrompt.includes('UPPER body'));
   }
 
   console.log(failures === 0 ? '\nALL SMOKE TESTS PASSED' : `\n${failures} SMOKE TEST(S) FAILED`);

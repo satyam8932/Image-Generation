@@ -19,7 +19,7 @@ import { requireApiKey } from '../core/env.js';
 import { PromptRepository } from '../core/prompt-repository.js';
 import { OpenAIImageClient } from '../core/image-client.js';
 import { buildPrompt } from '../core/prompt-builder.js';
-import { productClass, resolveGender } from '../core/categories.js';
+import { garmentRegion, productClass, resolveGender } from '../core/categories.js';
 import { productFolderName } from '../core/generator.js';
 import { atomicWriteFile } from '../util/fs-safe.js';
 import { banner, line, info, success, printError } from './render.js';
@@ -77,6 +77,7 @@ async function main(): Promise<void> {
     modelDescription: gender === 'male' ? config.models.male : config.models.female,
     isModelShot: cls === 'clothing' && view.mode !== 'variation',
     background: first.product.background.trim() || view.background[0] || '',
+    garmentRegion: garmentRegion(first.product.category, config.lowerBody),
   });
 
   // Exactly one attempt — no retry loop, so this can never bill more than once.

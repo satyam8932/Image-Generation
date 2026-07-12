@@ -193,6 +193,14 @@ export const ConfigSchema = z
     /** Categories treated as footwear (product-only, no human model). */
     footwearCategories: z.array(z.string().min(1)).default(['shoe', 'sneaker', 'sandal']),
     /**
+     * Categories worn on the LOWER body (trousers, jeans, shorts, skirts...).
+     * For these, on-model shots crop in on the waist-and-legs area instead of the
+     * chest, so the bottoms stay the focus. All other clothing focuses the torso.
+     */
+    lowerBodyCategories: z
+      .array(z.string().min(1))
+      .default(['lower', 'bottom', 'bottoms', 'pants', 'trouser', 'trousers', 'jeans', 'joggers', 'shorts', 'skirt', 'leggings', 'chinos', 'cargo']),
+    /**
      * Give up on a single API call after this many milliseconds. Streaming keeps
      * the connection alive, so this is a generous overall ceiling (default 5 min)
      * rather than an idle timeout.
@@ -202,7 +210,7 @@ export const ConfigSchema = z
   })
   .strict(
     'config.json contains an unknown top-level setting. Check for spelling mistakes (valid keys: ' +
-      'openai, generation, concurrency, retries, safety, models, footwearCategories, timeoutMs, paths).',
+      'openai, generation, concurrency, retries, safety, models, footwearCategories, lowerBodyCategories, timeoutMs, paths).',
   );
 
 /** The parsed config type, inferred from the schema so it can never drift. */

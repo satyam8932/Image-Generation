@@ -27,7 +27,7 @@ import type { ResolvedProduct } from './prepare-run.js';
 import type { ImageTask, ProductClass, ViewSpec } from './types.js';
 import { GenerationError } from './errors.js';
 import { buildPrompt } from './prompt-builder.js';
-import { productClass, resolveGender, type ModelGender } from './categories.js';
+import { garmentRegion, productClass, resolveGender, type GarmentRegion, type ModelGender } from './categories.js';
 import { withRetry } from '../util/retry.js';
 import { atomicWriteFile, fileSize } from '../util/fs-safe.js';
 import { Dashboard, formatDuration } from '../ui/dashboard.js';
@@ -72,6 +72,8 @@ interface ProductPlan {
   readonly folder: string;
   readonly gender: ModelGender;
   readonly modelDescription: string;
+  /** Upper- vs lower-body garment — controls how tightly on-model shots crop. */
+  readonly garmentRegion: GarmentRegion;
 }
 
 export class Generator {
@@ -197,6 +199,7 @@ export class Generator {
         folder: productFolderName(product.filename),
         gender,
         modelDescription: gender === 'male' ? this.config.models.male : this.config.models.female,
+        garmentRegion: garmentRegion(product.category, this.config.lowerBody),
       };
     });
   }
@@ -285,6 +288,7 @@ export class Generator {
         modelDescription: plan.modelDescription,
         isModelShot,
         background,
+        garmentRegion: plan.garmentRegion,
       });
 
       this.progress.markRunning(filename, view.id);

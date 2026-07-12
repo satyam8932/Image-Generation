@@ -53,7 +53,7 @@ export const CONFIG_JSON = `{
         "mode": "wear",
         "basedOn": "flat",
         "appliesTo": ["clothing"],
-        "promptInstruction": "Front view: the model stands upright facing the camera, arms relaxed at the sides, shown full-length from head to feet, close to the camera and filling the frame, head and feet fully visible with only a small margin (never cropped).",
+        "promptInstruction": "Front view: the model faces the camera squarely in a natural, confident, relaxed pose, body oriented toward the lens.",
         "enabled": true
       },
       {
@@ -62,16 +62,7 @@ export const CONFIG_JSON = `{
         "mode": "reangle",
         "basedOn": "front",
         "appliesTo": ["clothing"],
-        "promptInstruction": "Rotate the model about 45 degrees to THEIR right so the camera sees their LEFT side (a left three-quarter view): the model's left shoulder is nearer the camera, the left side of the body and face are shown. Clearly rotated, not front-on.",
-        "enabled": true
-      },
-      {
-        "id": "right",
-        "label": "Right angle (on model)",
-        "mode": "reangle",
-        "basedOn": "front",
-        "appliesTo": ["clothing"],
-        "promptInstruction": "Rotate the model about 45 degrees to THEIR left — the OPPOSITE direction from the left-angle shot — so the camera sees their RIGHT side (a right three-quarter view): the model's right shoulder is nearer the camera, the right side of the body and face are shown. This must be the mirror opposite of the left angle, clearly rotated.",
+        "promptInstruction": "Turn the model into a three-quarter pose angled toward the LEFT side of the frame: their nose, chest and the front of the body point toward the image's LEFT edge, while the far shoulder recedes toward the RIGHT edge. We see the cheek and jawline on the side of the face that is turned toward the lens. A clear, definite 45-degree turn — NOT front-facing, NOT a full side profile.",
         "enabled": true
       },
       {
@@ -80,7 +71,7 @@ export const CONFIG_JSON = `{
         "mode": "reangle",
         "basedOn": "front",
         "appliesTo": ["clothing"],
-        "promptInstruction": "The same model turned fully around with their back to the camera, standing upright, showing the back of the garment. Same model, same outfit, filling the frame with only a small margin.",
+        "promptInstruction": "The same model turned fully around with their back to the camera, showing the back of the garment. Same model, same outfit.",
         "enabled": true
       },
       {
@@ -120,6 +111,7 @@ export const CONFIG_JSON = `{
     "male": "a confident 30-year-old white male fashion model, athletic build, short hair, natural relaxed expression"
   },
   "footwearCategories": ["shoe", "sneaker", "sandal"],
+  "lowerBodyCategories": ["lower", "bottom", "bottoms", "pants", "trouser", "trousers", "jeans", "joggers", "shorts", "skirt", "leggings", "chinos", "cargo"],
   "timeoutMs": 300000,
   "paths": {
     "products": "products",
