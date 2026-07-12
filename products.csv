@@ -1,0 +1,7 @@
+filename,category,product_name,gender,primary_color,secondary_color,material,brand,special_features,generation_notes
+shoe001.webp,shoe,Air Runner 2000,Men,Black,White,Leather,ExampleBrand,White rubber sole; black flat laces,Keep the sole pattern and logo exactly as shown.
+shoe002.png,shoe,Sneaker X,Men,Red,White,Leather,ExampleBrand,White rubber sole; red flat laces,Keep the sole pattern and logo exactly as shown.
+shoe003.png,shoe,Sneaker X,Men,Red,Blue,Rubber,SneaX,Blue rubber sole; red flat laces,Keep the sole pattern and logo exactly as shown.
+shoe004.png,shoe,Sneaker X,Men,Red,Blue,Rubber,SneaX,Blue rubber sole; red flat laces,Keep the sole pattern and logo exactly as shown.
+dress001.webp,women-tshirt,Tops,Women,Light Blue,White,Cotton,ExampleBrand,Top like,Preserve the floral pattern placement and the neckline.
+dress002.webp,women-tshirt,Tops,Women,Blue,White,Cotton,Tinda,Silky Top, Generate similar looking women models.

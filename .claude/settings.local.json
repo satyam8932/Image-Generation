@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk '/interface ImageEditParams/,/^export \\(interface|type\\) ImageGenerateParams/' node_modules/openai/resources/images.d.ts)",
+      "WebFetch(domain:platform.openai.com)",
+      "WebSearch"
+    ]
+  }
+}

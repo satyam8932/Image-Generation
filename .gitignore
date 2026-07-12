@@ -1,0 +1,22 @@
+# Secrets — never commit your API key
+.env
+
+# Dependencies
+node_modules/
+
+# Generated images
+output/
+
+# Logs
+logs/*.log
+
+# Resume/progress state
+progress.json
+
+# Product photos (usually large; client keeps their own)
+products/*
+!products/.gitkeep
+
+# OS junk
+.DS_Store
+Thumbs.db
